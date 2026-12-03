@@ -1,0 +1,13 @@
+{
+  "python": "3.10.16",
+  "torch": "2.5.1",
+  "transformers": "4.57.1",
+  "peft": "0.17.1",
+  "accelerate": "1.10.1",
+  "bitsandbytes": "0.48.1",
+  "numpy": "2.0.1",
+  "scipy": "1.15.3",
+  "sacrebleu": "2.5.1",
+  "PIL": "11.3.0",
+  "note": "Captured environment versions from the original experimental package; CUDA and torchvision builds are platform-dependent."
+}

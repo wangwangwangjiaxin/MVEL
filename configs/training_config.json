@@ -1,0 +1,75 @@
+{
+  "stage1": {
+    "training_examples": 23931,
+    "task": "image-conditioned English-to-Chinese translation",
+    "lora": {
+      "rank": 8,
+      "alpha": 16,
+      "dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ]
+    },
+    "selected_checkpoints": {
+      "Qwen3-VL-4B": 300,
+      "Qwen3-VL-8B": 700,
+      "InternVL3-8B": 100,
+      "Aya-Vision-8B": 600,
+      "Gemma-3-12B-IT": 700
+    }
+  },
+  "stage2": {
+    "train_pairs": 124,
+    "dev_pairs": 31,
+    "max_updates": 800,
+    "save_steps": 100,
+    "learning_rate": 5e-06,
+    "optimizer": "AdamW",
+    "weight_decay": 0.0,
+    "gradient_clip_norm": 1.0,
+    "scheduler": "none",
+    "warmup_steps": 0,
+    "loss": {
+      "lambda_gen": 1.0,
+      "lambda_vcr": 1.25,
+      "lambda_pco": 0.5,
+      "vcr_margin": 0.2,
+      "pco_base_margin": 0.2,
+      "pco_beta": 0.15,
+      "temperature": 2.0,
+      "confidence_offset": 0.2
+    },
+    "training_seeds": {
+      "Qwen3-VL-4B": 20260705,
+      "Qwen3-VL-8B": 20260705,
+      "InternVL3-8B": 20260705,
+      "Aya-Vision-8B": 42,
+      "Gemma-3-12B-IT": 20260705
+    },
+    "final_checkpoint": 800,
+    "aya_initialization_note": "Aya Stage II uses seed 42 and initializes from the Stage-I checkpoint trained with seed 20260705.",
+    "aya_memory_strategy": "exact recomputation with RNG restoration and sequential replay"
+  },
+  "precision": {
+    "Qwen3-VL": "bfloat16 compute with 4-bit NF4 QLoRA",
+    "InternVL3": "bfloat16 compute with 4-bit NF4 QLoRA",
+    "Aya-Vision": "float16 compute with 4-bit NF4 QLoRA",
+    "Gemma-3": "float32 bitsandbytes compute with 4-bit NF4 QLoRA"
+  },
+  "image": {
+    "maximum_side": 448,
+    "visual_encoder": "frozen"
+  },
+  "generation": {
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 96
+  },
+  "protocol": "two-stage MVEL"
+}

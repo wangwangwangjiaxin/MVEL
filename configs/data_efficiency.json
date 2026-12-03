@@ -1,0 +1,41 @@
+{
+  "matched_stage1_initializations": [
+    42,
+    20260706,
+    20260707
+  ],
+  "calibration_sizes": [
+    0,
+    32,
+    64,
+    124
+  ],
+  "important_note": "Some historical directory labels contain 20260705 for the first initialization. The actual first Stage-I RNG seed is 42; release commands and metadata must use the actual seed.",
+  "final_mean_native_results_percent": {
+    "Stage-I": {
+      "Rank": 35.16,
+      "FreeGen": 31.29,
+      "Joint": 21.13
+    },
+    "K=0": {
+      "Rank": 31.73,
+      "FreeGen": 28.51,
+      "Joint": 17.84
+    },
+    "K=32": {
+      "Rank": 42.47,
+      "FreeGen": 35.67,
+      "Joint": 25.66
+    },
+    "K=64": {
+      "Rank": 45.83,
+      "FreeGen": 38.23,
+      "Joint": 28.44
+    },
+    "K=124": {
+      "Rank": 51.24,
+      "FreeGen": 39.84,
+      "Joint": 31.14
+    }
+  }
+}

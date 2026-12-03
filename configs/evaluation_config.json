@@ -1,0 +1,63 @@
+{
+  "stage1_selected_steps": {
+    "qwen3_vl_4b": 300,
+    "qwen3_vl_8b": 700,
+    "internvl3_8b": 100,
+    "aya_vision_8b": 600,
+    "gemma_3_12b_it": 700
+  },
+  "stage2": {
+    "final_step": 800,
+    "qwen_intern_gemma_seed": 20260705,
+    "aya_stage2_seed": 42,
+    "aya_stage1_seed": 20260705
+  },
+  "data_efficiency_actual_rng_seeds": [
+    42,
+    20260706,
+    20260707
+  ],
+  "beam4_qwen3_vl_8b": {
+    "sft_only": {
+      "freegen": 32.24,
+      "joint": 22.59
+    },
+    "mvel": {
+      "freegen": 39.91,
+      "joint": 31.8
+    },
+    "note": "Do not release historical 41.89/33.33 values."
+  },
+  "controlled_stage2_objectives": [
+    "Pair-SFT",
+    "Pair-SFT + Replay",
+    "Norm-DPO",
+    "Norm-DPO + Replay",
+    "MVEL"
+  ],
+  "statistics": {
+    "commute_bootstrap_resamples": 20000,
+    "commute_sign_permutations": 100000,
+    "commute_cluster_unit": "source-image cluster",
+    "holm_scope": "separately within Rank, FreeGen, and Joint across five backbones",
+    "unpie_cluster_unit": "source pair"
+  },
+  "evaluation_protocol": {
+    "commute": {
+      "records": 456,
+      "clusters": 155,
+      "reported_condition": "native_opposing_image_pairs_only"
+    },
+    "unpie": {
+      "pairs": 607,
+      "homographic": 304,
+      "heterographic": 303,
+      "languages": [
+        "de",
+        "fr",
+        "ko"
+      ],
+      "manifest": "unpie_eval_rows_common607.jsonl"
+    }
+  }
+}

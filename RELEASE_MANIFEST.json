@@ -1,0 +1,23 @@
+{
+  "name": "MVEL: Margin-Adaptive Visual Evidence Learning",
+  "version": "1.0.0",
+  "release_date": "2026-12-03",
+  "paper": "Right Choice, Wrong Words: Calibrating Visual Decisions against Textual Priors",
+  "venue": "AAAI 2027",
+  "archive_layout": "repository-root (no enclosing project directory)",
+  "file_count_excluding_manifest_and_checksums": 77,
+  "python_source_files": 50,
+  "included": [
+    "author-written training/evaluation/analysis code",
+    "README figures",
+    "eight result tables",
+    "configs and documentation"
+  ],
+  "excluded": [
+    "benchmark datasets and images",
+    "pretrained model weights",
+    "trained adapters/checkpoints",
+    "prediction dumps and logs",
+    "third-party baseline implementations"
+  ]
+}

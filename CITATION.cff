@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated paper."
+title: "Right Choice, Wrong Words: Calibrating Visual Decisions against Textual Priors"
+type: software
+version: 1.0.0
+date-released: 2026-12-03
+authors:
+  - family-names: Wang
+    given-names: Jiaxin
+  - family-names: Maimaiti
+    given-names: Mieradilijiang
+  - family-names: Li
+    given-names: Zhexin
+  - family-names: Silamu
+    given-names: Wushouer
